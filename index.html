@@ -2464,7 +2464,7 @@ function econ(s) {
   if (gs) {
     const mo = gs.reduce((a, g) => a + g.v / g.m, 0);
     Object.assign(f, { src: 'real', rev: mo * 12, rent: gs.reduce((a, g) => a + g.r / g.m, 0) * 12, dir: n * C.dir * 12, fop: n * C.fop * 12, com: mo * 12 * C.com, mgt: mo * 12 * C.mgt, reb: mo * 12 * C.reb });
-  } else if (!(s.rev > 0)) { f.none = true; Object.assign(f, { rev: 0, rent: 0, dir: 0, fop: 0, com: 0, mgt: 0, reb: 0 }); }
+  } else if (!(s.rev > 0) || s.c === 31) { f.none = true; Object.assign(f, { rev: 0, rent: 0, dir: 0, fop: 0, com: 0, mgt: 0, reb: 0 }); }
   else {
     const r = s.rev; f.rev = r;
     if (s.dig) Object.assign(f, { rent: (z ? z.rent : 38000) * 12 * (s.fs || 1) * n, dir: A.c_dir * clamp(area / 27.84, 0.5, 4) * n * 12, fop: A.c_fop * n * 12, com: r * A.c_com, reb: r * A.c_reb });
@@ -4418,7 +4418,7 @@ function bindCS() {
 /* ---------------- refresh ---------------- */
 let raf = 0;
 function refresh(full = true) {
-  window.__t={get SITES(){return SITES},get SITE(){return SITE},get ST(){return ST},get PF(){return PF},get COS(){return COS}};
+  window.__t={get SITES(){return SITES},get SITE(){return SITE},get ST(){return ST},get PF(){return PF},get COS(){return COS},openSite};
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
     if (full) { compute(); syncBudget(); }
